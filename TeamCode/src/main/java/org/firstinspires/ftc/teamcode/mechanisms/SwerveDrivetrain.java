@@ -23,14 +23,14 @@ public class SwerveDrivetrain {
 
     public void init(HardwareMap hwMap) {
         driveMotors[0] = hwMap.get(DcMotorEx.class, "frontLeftDrive");
-        driveMotors[0].setDirection(DcMotorEx.Direction.REVERSE);
 
         driveMotors[1] = hwMap.get(DcMotorEx.class, "frontRightDrive");
 
         driveMotors[2] = hwMap.get(DcMotorEx.class, "backLeftDrive");
 
+
         driveMotors[3] = hwMap.get(DcMotorEx.class, "backRightDrive");
-        driveMotors[3].setDirection(DcMotorEx.Direction.REVERSE);
+
 
         steeringServos[0] = hwMap.get(Servo.class, "frontLeftSteer");
         steeringServos[1] = hwMap.get(Servo.class, "frontRightSteer");
@@ -43,7 +43,7 @@ public class SwerveDrivetrain {
 
         IMU.Parameters IMUparameters = new IMU.Parameters(
                 new RevHubOrientationOnRobot(
-                        RevHubOrientationOnRobot.LogoFacingDirection.BACKWARD,
+                        RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
                         RevHubOrientationOnRobot.UsbFacingDirection.UP
                 )
         );
@@ -64,7 +64,7 @@ public class SwerveDrivetrain {
         double rightStickX = gamepad.right_stick_x;
         double rightStickY = gamepad.right_stick_y;
         double leftStickX = gamepad.left_stick_x;
-        double leftStickY = -gamepad.left_stick_y;
+        double leftStickY = gamepad.left_stick_y;
 
         boolean isRightStickActive = Math.abs(rightStickX) > deadzone || Math.abs(rightStickY) > deadzone;
 
