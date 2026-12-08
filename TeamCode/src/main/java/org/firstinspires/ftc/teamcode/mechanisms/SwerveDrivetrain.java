@@ -60,24 +60,14 @@ public class SwerveDrivetrain {
 
         double headingRadians = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
 
-        double deadzone = 0.1;
-        double rightStickX = gamepad.right_stick_x;
-        double rightStickY = gamepad.right_stick_y;
-        double leftStickX = gamepad.left_stick_x;
-        double leftStickY = gamepad.left_stick_y;
+        double deadzone = 0.5;
 
-        boolean isRightStickActive = Math.abs(rightStickX) > deadzone || Math.abs(rightStickY) > deadzone;
+        double turn = -gamepad.right_stick_x;
+        double joystickX = gamepad.left_stick_x;
+        double joystickY = gamepad.left_stick_y;
 
-        double joystickX = 0.0;
-        double joystickY = 0.0;
-        double turn = 0.0;
-
-        if (isRightStickActive) {
-            turn = -rightStickX;
-        } else if (Math.abs(leftStickX) > deadzone || Math.abs(leftStickY) > deadzone) {
-            joystickX = leftStickX;
-            joystickY = leftStickY;
-        }
+        if (Math.abs(joystickX) < deadzone) joystickX = 0.0;
+        if (Math.abs(joystickY) < deadzone) joystickY = 0.0;
 
         if (telemetry != null) {
             telemetry.addData("Heading", headingRadians);
