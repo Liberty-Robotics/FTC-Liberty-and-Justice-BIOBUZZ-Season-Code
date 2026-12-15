@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.tests;
+package org.firstinspires.ftc.teamcode.teleops;
 
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -12,15 +12,15 @@ public class SwerveTestTeleop extends LinearOpMode {
 
     SwerveDrivetrain swerve = new SwerveDrivetrain();
 
-    private DcMotor intake = null;
-
     @Override
     public void runOpMode() {
+        DcMotor intake = null;
 
         try {
             intake = hardwareMap.get(DcMotor.class, "intake");
         } catch (Exception e) {
-            intake = null;
+            telemetry.addLine("No intake motor connected.");
+            telemetry.update();
         }
 
         swerve.init(hardwareMap);
@@ -41,7 +41,7 @@ public class SwerveTestTeleop extends LinearOpMode {
                 }
             }
 
-            while (gamepad1.left_bumper) {
+            if (gamepad1.left_bumper) {
                 swerve.setDefensiveStance();
             }
 

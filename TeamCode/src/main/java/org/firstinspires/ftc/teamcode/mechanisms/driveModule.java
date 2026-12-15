@@ -11,16 +11,12 @@ public class driveModule {
     private final Servo servo;
     private final DcMotorEx motor;
 
+    // TODO update value after testing
+    final double maxVelocity = 0.0;
+
     public driveModule(DcMotorEx motor, Servo servo) {
         this.motor = motor;
-        if (this.motor != null) {
-            this.motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-            this.motor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
-        }
         this.servo = servo;
-        if (this.servo instanceof ServoImplEx) {
-            ((ServoImplEx) this.servo).setPwmRange(new PwmControl.PwmRange(500, 2500));
-        }
     }
 
     public void update(double motorSpeed, double targetAngle) {
@@ -47,12 +43,7 @@ public class driveModule {
         }
 
         if (motor != null) {
-            double maxTicks = motor.getMotorType().getAchieveableMaxTicksPerSecond();
-            if (maxTicks <= 0.0) {
-                maxTicks = 1620.0;
-            }
-            double limitedTicks = maxTicks * (640.0 / 1620.0);
-            motor.setVelocity(motorSpeed * limitedTicks);
+            motor.setVelocity(motorSpeed * (maxVelocity * 0.85));
         }
     }
 
