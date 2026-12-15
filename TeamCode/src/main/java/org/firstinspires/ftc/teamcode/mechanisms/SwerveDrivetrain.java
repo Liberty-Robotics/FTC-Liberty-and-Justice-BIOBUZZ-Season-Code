@@ -132,4 +132,12 @@ public class SwerveDrivetrain {
             }
         }
     }
+
+    public void setDefensiveStance() {
+//        still testing
+        modules[0].update(0, 135);
+        modules[1].update(0, 45);
+        modules[2].update(0, 45);
+        modules[3].update(0, 135);
+    }
 }
