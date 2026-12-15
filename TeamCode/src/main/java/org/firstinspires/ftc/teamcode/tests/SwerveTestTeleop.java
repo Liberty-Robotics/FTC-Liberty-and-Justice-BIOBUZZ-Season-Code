@@ -41,6 +41,10 @@ public class SwerveTestTeleop extends LinearOpMode {
                 }
             }
 
+            while (gamepad1.left_bumper) {
+                swerve.setDefensiveStance();
+            }
+
             telemetry.update();
 
             idle();
