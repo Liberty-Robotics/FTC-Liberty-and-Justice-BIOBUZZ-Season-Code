@@ -5,7 +5,9 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.ServoImplEx;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -18,18 +20,14 @@ public class SwerveDrivetrain {
     private final DcMotorEx[] driveMotors = new DcMotorEx[4];
     private final Servo[] steeringServos = new Servo[4];
     private final driveModule[] modules = new driveModule[4];
-
     private IMU imu;
 
     public void init(HardwareMap hwMap) {
         driveMotors[0] = hwMap.get(DcMotorEx.class, "frontLeftDrive");
-
         driveMotors[1] = hwMap.get(DcMotorEx.class, "frontRightDrive");
-
         driveMotors[2] = hwMap.get(DcMotorEx.class, "backLeftDrive");
-
-
         driveMotors[3] = hwMap.get(DcMotorEx.class, "backRightDrive");
+
 
 
         steeringServos[0] = hwMap.get(Servo.class, "frontLeftSteer");
@@ -37,7 +35,21 @@ public class SwerveDrivetrain {
         steeringServos[2] = hwMap.get(Servo.class, "backLeftSteer");
         steeringServos[3] = hwMap.get(Servo.class, "backRightSteer");
 
+        // set PIDF values; TODO update after testing
         for (int i = 0; i < 4; i++) {
+            double kP = 0.00;
+            double kI = 0.00;
+            double kD = 0.00;
+            double kF = 0.00;
+
+            driveMotors[i].setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+            driveMotors[i].setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+            driveMotors[i].setVelocityPIDFCoefficients(kP, kI, kD, kF);
+
+            if (steeringServos[i] instanceof ServoImplEx) {
+                ((ServoImplEx) steeringServos[i]).setPwmRange(new PwmControl.PwmRange(500, 2500));
+            }
+
             modules[i] = new driveModule(driveMotors[i], steeringServos[i]);
         }
 
